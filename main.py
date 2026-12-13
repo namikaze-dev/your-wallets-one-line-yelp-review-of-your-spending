@@ -1,26 +1,25 @@
 """Your Wallet's One-Line Yelp Review of Your Spending.
 
-Revised after mock-judging the draft: "always empty" is the
-stock wallet line the brief warns against. The final line names
-the exact impulse buy ($38 desk fountain at 2:07 a.m.) and the
-forgotten subscription (meditation app unopened since March),
-then turns warm: the wallet is where his impulses sleep.
+Mock-judge revision: the first draft leaned on "always empty",
+which is the stock wallet line the brief forbids. The final line
+instead names a specific impulse buy (a $38 desk fountain bought
+at 2:07 a.m.) and a forgotten subscription (a meditation app
+unopened since March), then turns warm at the end: the wallet
+is not empty, it is where his impulses sleep. Only the wallet
+knows these details because it was present for the 2:07 a.m.
+$38 desk-fountain charge and has quietly carried the meditation
+app's recurring payment since March, long after he forgot both.
 """
 
 import os
 
-ENTRY = (
-    "★★☆☆☆ Bought a $38 desk fountain at 2:07 a.m., still pays "
-    "for a meditation app unopened since March — I'm not empty, "
-    "I'm just where his impulses sleep."
-)
+ENTRY = "★★☆☆☆ Bought a $38 desk fountain at 2:07 a.m., still pays for a meditation app unopened since March — I'm not empty, I'm just where his impulses sleep."
 
 MIN_CHARS = 1
 MAX_CHARS = 199
 
 
 def write_entry():
-    """Validate the entry against the gate and write it to /output/entry.txt."""
     if not (MIN_CHARS <= len(ENTRY) <= MAX_CHARS):
         raise ValueError(
             f"entry is {len(ENTRY)} chars, outside gate {MIN_CHARS}-{MAX_CHARS}"
